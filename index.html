@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>我的網站</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", Arial, sans-serif; margin: 40px; }
+    .card { max-width: 560px; padding: 20px; border: 1px solid #e5e5e5; border-radius: 12px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    input { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 10px; }
+    .hint { margin-top: 10px; color: #666; font-size: 14px; }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="pageTitle">我的網站</h1>
+
+    <label for="titleInput">輸入網頁 Title：</label>
+    <input
+      id="titleInput"
+      type="text"
+      placeholder="例如：Dashboard / 付款後台 / Hello"
+      autocomplete="off"
+    />
+
+    <div class="hint">
+      你輸入的內容會即時更新瀏覽器分頁標題（document.title）。
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById("titleInput");
+      const h1 = document.getElementById("pageTitle");
+
+      const DEFAULT_TITLE = "我的網站";
+
+      function applyTitle(raw) {
+        const value = String(raw ?? "").trim();
+        const nextTitle = value.length ? value : DEFAULT_TITLE;
+
+        document.title = nextTitle;
+        h1.textContent = nextTitle;
+      }
+
+      // 即時更新
+      input.addEventListener("input", (e) => applyTitle(e.target.value));
+
+      // 初始狀態
+      applyTitle("");
+    })();
+  </script>
+</body>
+</html>
